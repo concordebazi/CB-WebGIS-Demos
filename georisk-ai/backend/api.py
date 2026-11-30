@@ -1,19 +1,112 @@
+"""
+GeoRisk AI API — point analysis on Lantmäteriet elevation data.
 
+All rasters are read into memory once at startup, and the Stångån scenario
+areas for every supported water level are calculated once. A request is then
+only a coordinate transform and a few array lookups.
+"""
+
+from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 import rasterio
-from rasterio.warp import transform as transform_coords
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-import numpy as np
-from rasterio.windows import Window
+from rasterio.warp import transform as transform_coords
 from scipy.ndimage import binary_propagation
+
+BASE_DIR = Path(__file__).parent
+DATA_FILE = BASE_DIR / "linkoping_study_area.tif"
+DEPRESSION_FILE = BASE_DIR / "terrain_depressions.tif"
+RIVER_MASK_FILE = BASE_DIR / "stangan_river_mask.tif"
+
+REFERENCE_ELEVATION = 36.60  # Provisional DEM-based reference, RH 2000
+SCENARIO_LEVELS = (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
+
+# 4-connectivity: water spreads only to directly adjacent cells
+CONNECTIVITY = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
+
+
+class Raster:
+    """A single-band raster held in memory, with WGS84 -> pixel lookup."""
+
+    def __init__(self, path):
+        with rasterio.open(path) as src:
+            self.data = src.read(1, masked=True)
+            self.transform = src.transform
+            self.inverse = ~src.transform
+            self.crs = src.crs
+            self.shape = src.shape
+            self.res = src.res
+            self.bounds = src.bounds
+        self.valid = ~np.ma.getmaskarray(self.data)
+
+    def project(self, lat, lon):
+        xs, ys = transform_coords("EPSG:4326", self.crs, [lon], [lat])
+        return xs[0], ys[0]
+
+    def index(self, x, y):
+        col, row = self.inverse * (x, y)
+        return int(np.floor(row)), int(np.floor(col))
+
+    def inside(self, row, col):
+        return 0 <= row < self.shape[0] and 0 <= col < self.shape[1]
+
+
+@lru_cache(maxsize=1)
+def dem():
+    if not DATA_FILE.exists():
+        raise HTTPException(status_code=500, detail="Elevation dataset not found")
+    return Raster(DATA_FILE)
+
+
+@lru_cache(maxsize=1)
+def depressions():
+    return Raster(DEPRESSION_FILE) if DEPRESSION_FILE.exists() else None
+
+
+@lru_cache(maxsize=1)
+def scenario_areas():
+    """Boolean area per water level: terrain at or below the scenario
+    elevation that is connected to the Stångån river cells."""
+    if not RIVER_MASK_FILE.exists():
+        return None
+
+    terrain = dem()
+    with rasterio.open(RIVER_MASK_FILE) as river:
+        if (river.crs != terrain.crs or river.transform != terrain.transform
+                or river.shape != terrain.shape):
+            raise HTTPException(status_code=500,
+                                detail="Stångån river mask does not match the DEM")
+        river_pixels = river.read(1) == 1
+
+    values = terrain.data.filled(np.inf)
+    areas = {}
+    for level in SCENARIO_LEVELS:
+        eligible = terrain.valid & (values <= REFERENCE_ELEVATION + level)
+        areas[level] = binary_propagation(
+            river_pixels & eligible, structure=CONNECTIVITY, mask=eligible
+        )
+    return areas
+
+
+@asynccontextmanager
+async def lifespan(app):
+    """Load everything before the first request is served."""
+    dem()
+    depressions()
+    scenario_areas()
+    yield
+
+
 app = FastAPI(
     title="GeoRisk AI API",
     description="Real terrain analysis using Lantmäteriet elevation data",
-    version="1.0"
+    version="1.1",
+    lifespan=lifespan
 )
-
 
 # Allow local development and the public GeoRisk AI demo
 app.add_middleware(
@@ -28,104 +121,49 @@ app.add_middleware(
 )
 
 
-DATA_FILE = Path(__file__).parent / "linkoping_study_area.tif"
-# Terrain depression raster generated from the DEM
-DEPRESSION_FILE = (
-    Path(__file__).parent / "terrain_depressions.tif"
-)
-# ==========================================
-# STÅNGÅN — ILLUSTRATIVE SCENARIO ANALYSIS
-# ==========================================
 
-RIVER_MASK_FILE = (
-    Path(__file__).parent / "stangan_river_mask.tif"
-)
-
-REFERENCE_ELEVATION = 36.60  # Provisional DEM-based reference, RH 2000
-
-SCENARIO_LEVELS = (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
-
-
-def analyze_stangan_scenario(lat, lon, water_level):
-
-    if water_level not in SCENARIO_LEVELS:
-        raise HTTPException(
-            status_code=400,
-            detail="Unsupported Stångån scenario level"
-        )
-
-    if not RIVER_MASK_FILE.exists():
+def slope_at(terrain, row, col):
+    """Slope in degrees from the 3x3 neighbourhood (central differences)."""
+    if not (1 <= row < terrain.shape[0] - 1 and 1 <= col < terrain.shape[1] - 1):
         return None
 
-    with rasterio.open(DATA_FILE) as dem, \
-         rasterio.open(RIVER_MASK_FILE) as river:
+    window = terrain.data[row - 1:row + 2, col - 1:col + 2]
+    if np.ma.getmaskarray(window).any():
+        return None
 
-        # Verify both rasters use the same grid
-        if (
-            dem.crs != river.crs
-            or dem.transform != river.transform
-            or dem.shape != river.shape
-        ):
-            raise HTTPException(
-                status_code=500,
-                detail="Stångån river mask does not match the DEM"
-            )
+    z = window.astype(float).filled(np.nan)
+    dz_dx = (z[1, 2] - z[1, 0]) / (2 * abs(terrain.res[0]))
+    dz_dy = (z[2, 1] - z[0, 1]) / (2 * abs(terrain.res[1]))
+    return round(float(np.degrees(np.arctan(np.hypot(dz_dx, dz_dy)))), 2)
 
-        terrain = dem.read(1, masked=True)
-        valid_dem = ~np.ma.getmaskarray(terrain)
-        terrain_values = terrain.filled(np.inf)
 
-        river_pixels = river.read(1) == 1
+def depression_at(lat, lon):
+    raster = depressions()
+    if raster is None:
+        return None
 
-        scenario_elevation = (
-            REFERENCE_ELEVATION + water_level
-        )
+    row, col = raster.index(*raster.project(lat, lon))
+    if not raster.inside(row, col) or not raster.valid[row, col]:
+        return None
 
-        eligible_cells = (
-            valid_dem &
-            (terrain_values <= scenario_elevation)
-        )
+    depth = float(raster.data[row, col])
+    return round(max(depth, 0.0), 2) if np.isfinite(depth) else None
 
-        river_seeds = river_pixels & eligible_cells
 
-        connectivity = np.array([
-            [0, 1, 0],
-            [1, 1, 1],
-            [0, 1, 0]
-        ], dtype=bool)
+def scenario_at(row, col, water_level):
+    areas = scenario_areas()
+    if areas is None:
+        return None
 
-        connected_cells = binary_propagation(
-            river_seeds,
-            structure=connectivity,
-            mask=eligible_cells
-        )
+    return {
+        "water_level_increase_m": water_level,
+        "scenario_elevation_m": round(REFERENCE_ELEVATION + water_level, 2),
+        "within_scenario": bool(areas[water_level][row, col]),
+        "method": "DEM-based terrain connectivity",
+        "validated_flood_prediction": False
+    }
 
-        xs, ys = transform_coords(
-            "EPSG:4326",
-            dem.crs,
-            [lon],
-            [lat]
-        )
 
-        row, col = dem.index(xs[0], ys[0])
-
-        if not (
-            0 <= row < dem.height
-            and 0 <= col < dem.width
-        ):
-            return None
-
-        return {
-            "water_level_increase_m": water_level,
-            "scenario_elevation_m": round(
-                scenario_elevation, 2
-            ),
-            "within_scenario": bool(
-                connected_cells[row, col]
-            ),
-            "method": "DEM-based terrain connectivity",
-            "validated_flood_prediction": False
-        }
 @app.get("/")
 def home():
     return {
@@ -136,158 +174,30 @@ def home():
 
 
 @app.get("/elevation")
-def get_elevation(
-    lat: float,
-    lon: float,
-    water_level: float = 1.0
-):
+def get_elevation(lat: float, lon: float, water_level: float = 1.0):
 
-    if not DATA_FILE.exists():
-        raise HTTPException(
-            status_code=500,
-            detail="Elevation dataset not found"
-        )
+    if water_level not in SCENARIO_LEVELS:
+        raise HTTPException(status_code=400, detail="Unsupported Stångån scenario level")
 
-    with rasterio.open(DATA_FILE) as dem:
+    terrain = dem()
+    x, y = terrain.project(lat, lon)
+    b = terrain.bounds
 
-        # Convert WGS84 coordinates to raster CRS
-        xs, ys = transform_coords(
-            "EPSG:4326",
-            dem.crs,
-            [lon],
-            [lat]
-        )
+    if not (b.left <= x < b.right and b.bottom < y <= b.top):
+        raise HTTPException(status_code=400, detail="Location outside study area")
 
-        x, y = xs[0], ys[0]
+    row, col = terrain.index(x, y)
 
-        if not (
-            dem.bounds.left <= x < dem.bounds.right
-            and dem.bounds.bottom < y <= dem.bounds.top
-        ):
-            raise HTTPException(
-                status_code=400,
-                detail="Location outside study area"
-            )
+    if not terrain.inside(row, col) or not terrain.valid[row, col]:
+        raise HTTPException(status_code=404, detail="No elevation data at this location")
 
-        # Sample the actual elevation raster
-        value = next(
-            dem.sample([(x, y)], masked=True)
-        )[0]
-
-        if bool(getattr(value, "mask", False)):
-            raise HTTPException(
-                status_code=404,
-                detail="No elevation data at this location"
-            )
-
-        elevation = float(value)
-
-        if dem.nodata is not None and elevation == dem.nodata:
-            raise HTTPException(
-                status_code=404,
-                detail="No elevation data at this location"
-            )
-
-                # ==========================================
-        # REAL TERRAIN SLOPE ANALYSIS
-        # Lantmäteriet 1-metre elevation model
-        # ==========================================
-
-        row, col = dem.index(x, y)
-
-        slope_degrees = None
-
-        # A 3x3 elevation neighbourhood is required
-        # for calculating the local terrain gradient.
-        if (
-            1 <= row < dem.height - 1
-            and 1 <= col < dem.width - 1
-        ):
-            window = Window(col - 1, row - 1, 3, 3)
-
-            terrain = dem.read(
-                1,
-                window=window,
-                masked=True
-            )
-
-            if not np.ma.getmaskarray(terrain).any():
-
-                z = terrain.astype(float).filled(np.nan)
-
-                pixel_x = abs(dem.res[0])
-                pixel_y = abs(dem.res[1])
-
-                # Central difference gradient
-                dz_dx = (z[1, 2] - z[1, 0]) / (2 * pixel_x)
-                dz_dy = (z[2, 1] - z[0, 1]) / (2 * pixel_y)
-
-                slope_degrees = round(
-                    float(
-                        np.degrees(
-                            np.arctan(
-                                np.sqrt(dz_dx**2 + dz_dy**2)
-                            )
-                        )
-                    ),
-                    2
-                )
-        # ==========================================
-        # TERRAIN DEPRESSION ANALYSIS
-        # ==========================================
-
-        depression_depth_m = None
-
-        if DEPRESSION_FILE.exists():
-            with rasterio.open(DEPRESSION_FILE) as depression_raster:
-
-                # Convert coordinates to the depression raster CRS
-                dx, dy = transform_coords(
-                    "EPSG:4326",
-                    depression_raster.crs,
-                    [lon],
-                    [lat]
-                )
-
-                depression_value = next(
-                    depression_raster.sample(
-                        [(dx[0], dy[0])],
-                        masked=True
-                    )
-                )[0]
-
-                if not np.ma.is_masked(depression_value):
-                    depth = float(depression_value)
-
-                    
-                    if np.isfinite(depth):
-                        depression_depth_m = round(
-                            max(depth, 0.0),
-                            2
-                        )
-
-        # ==========================================
-        # STÅNGÅN — SCENARIO ANALYSIS
-        # ==========================================
-
-        stangan_scenario = analyze_stangan_scenario(
-            lat,
-            lon,
-            water_level
-        )
-
-        # ==========================================
-        # RETURN COMPLETE GIS ANALYSIS
-        # ==========================================
-
-        return {
-            "latitude": lat,
-            "longitude": lon,
-            "elevation_m": round(elevation, 2),
-            "slope_degrees": slope_degrees,
-            "depression_depth_m": depression_depth_m,
-            "stangan_scenario": stangan_scenario,
-            "vertical_reference": "RH 2000",
-            "source": "Lantmäteriet"
-        }
-
+    return {
+        "latitude": lat,
+        "longitude": lon,
+        "elevation_m": round(float(terrain.data[row, col]), 2),
+        "slope_degrees": slope_at(terrain, row, col),
+        "depression_depth_m": depression_at(lat, lon),
+        "stangan_scenario": scenario_at(row, col, water_level),
+        "vertical_reference": "RH 2000",
+        "source": "Lantmäteriet"
+    }
