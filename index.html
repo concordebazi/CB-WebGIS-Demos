@@ -58,11 +58,51 @@
                 </ul>
             </div>
 
-            <div class="hero-mosaic" aria-hidden="true">
-                <img src="superclip-preview.jpg" alt="" class="m1">
-                <img src="business-map-preview.jpg" alt="" class="m2">
-                <img src="ai-automation-preview.jpg" alt="" class="m3">
-                <img src="platsvy-preview.webp" alt="" class="m4">
+            <div class="hero-show" id="hero-show" aria-roledescription="bildspel" aria-label="Utvalda demon och produkter">
+                <div class="show-window">
+                    <div class="show-bar" aria-hidden="true">
+                        <span class="show-lights"><i></i><i></i><i></i></span>
+                        <span class="show-url" id="show-url">Skogvy</span>
+                    </div>
+                    <div class="show-track">
+                        <a class="show-slide is-active" href="https://skogvy.se/" target="_blank" rel="noopener noreferrer" data-title="Skogvy" data-sub="Live-produkt · Skogsfastigheter" tabindex="0">
+                            <img src="skogvy-preview.webp" alt="Förhandsvisning av Skogvy">
+                        </a>
+                        <a class="show-slide" href="superclip/index.html" data-title="Salong Superclip" data-sub="Webbplats · Barbershop" tabindex="-1">
+                            <img src="superclip-preview.jpg" alt="Förhandsvisning av Salong Superclip" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="business-map/index.html" data-title="Interaktiv företagskarta" data-sub="Web GIS · Karta" tabindex="-1">
+                            <img src="business-map-preview.jpg" alt="Förhandsvisning av Interaktiv företagskarta" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="https://svarloq.com/" target="_blank" rel="noopener noreferrer" data-title="Svarloq" data-sub="Live-produkt · AI-receptionist" tabindex="-1">
+                            <img src="svarloq-preview.webp" alt="Förhandsvisning av Svarloq" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="ai-automation/index.html" data-title="AI Automation" data-sub="AI · Arbetsflöden" tabindex="-1">
+                            <img src="ai-automation-preview.jpg" alt="Förhandsvisning av AI Automation" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="https://platsvy.se/" target="_blank" rel="noopener noreferrer" data-title="Platsvy" data-sub="Live-produkt · Platsanalys" tabindex="-1">
+                            <img src="platsvy-preview.webp" alt="Förhandsvisning av Platsvy" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="express-bilverkstad/index.html" data-title="Express Bilverkstad" data-sub="Webbplats · Bilverkstad" tabindex="-1">
+                            <img src="express-bilverkstad-preview.jpg" alt="Förhandsvisning av Express Bilverkstad" loading="lazy">
+                        </a>
+                        <a class="show-slide" href="georisk-ai/index.html" data-title="GeoRisk AI" data-sub="GIS · Terränganalys" tabindex="-1">
+                            <img src="georisk-ai-preview.jpg" alt="Förhandsvisning av GeoRisk AI" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="show-progress" aria-hidden="true"><span id="show-progress"></span></div>
+                </div>
+                <div class="show-foot">
+                    <div class="show-caption">
+                        <strong id="show-title">Skogvy</strong>
+                        <small id="show-sub">Live-produkt · Skogsfastigheter</small>
+                    </div>
+                    <div class="show-controls">
+                        <button class="show-arrow" id="show-prev" aria-label="Föregående">←</button>
+                        <button class="show-arrow" id="show-next" aria-label="Nästa">→</button>
+                    </div>
+                </div>
+                <div class="show-dots" role="group" aria-label="Välj bild"><button class="show-dot is-active" aria-label="Visa Skogvy"></button><button class="show-dot" aria-label="Visa Salong Superclip"></button><button class="show-dot" aria-label="Visa Interaktiv företagskarta"></button><button class="show-dot" aria-label="Visa Svarloq"></button><button class="show-dot" aria-label="Visa AI Automation"></button><button class="show-dot" aria-label="Visa Platsvy"></button><button class="show-dot" aria-label="Visa Express Bilverkstad"></button><button class="show-dot" aria-label="Visa GeoRisk AI"></button></div>
             </div>
         </div>
     </section>
@@ -473,6 +513,40 @@
             document.getElementById("demos").scrollIntoView({ behavior: "smooth" });
         });
     });
+    // Hero slideshow
+    var show = document.getElementById("hero-show");
+    if (show) {
+        var slides = show.querySelectorAll(".show-slide");
+        var dots = show.querySelectorAll(".show-dot");
+        var bar = document.getElementById("show-progress");
+        var idx = 0, timer = null, DELAY = 4500;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function go(n) {
+            slides[idx].classList.remove("is-active"); slides[idx].tabIndex = -1;
+            dots[idx].classList.remove("is-active");
+            idx = (n + slides.length) % slides.length;
+            slides[idx].classList.add("is-active"); slides[idx].tabIndex = 0;
+            dots[idx].classList.add("is-active");
+            document.getElementById("show-title").textContent = slides[idx].dataset.title;
+            document.getElementById("show-sub").textContent = slides[idx].dataset.sub;
+            document.getElementById("show-url").textContent = slides[idx].dataset.title;
+            restart();
+        }
+        function restart() {
+            clearTimeout(timer);
+            bar.style.transition = "none"; bar.style.width = "0";
+            if (reduce || show.matches(":hover")) return;
+            void bar.offsetWidth;
+            bar.style.transition = "width " + DELAY + "ms linear"; bar.style.width = "100%";
+            timer = setTimeout(function () { go(idx + 1); }, DELAY);
+        }
+        dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+        document.getElementById("show-prev").addEventListener("click", function () { go(idx - 1); });
+        document.getElementById("show-next").addEventListener("click", function () { go(idx + 1); });
+        show.addEventListener("mouseenter", function () { clearTimeout(timer); bar.style.transition = "none"; bar.style.width = "0"; });
+        show.addEventListener("mouseleave", restart);
+        restart();
+    }
 })();
 </script>
 </body>
