@@ -1,921 +1,403 @@
 <!DOCTYPE html>
 <html lang="sv">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>CB Web & GIS | Demo Portfolio</title>
-
-    <meta name="description"
-          content="Demoportfolio från CB Web & GIS – moderna webbplatser, GIS och digitala lösningar för företag och organisationer.">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CB Web & GIS | Demoportfolio</title>
+    <meta name="description" content="Testa 11 interaktiva demon från CB Web & GIS – webbplatser, interaktiva kartor (Web GIS) och AI-automation för småföretag och organisationer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
 
-    <!-- HEADER -->
+<a class="skip-link" href="#demos">Hoppa till demon</a>
 
-    <header class="site-header">
-
-        <nav class="navbar">
-
-<a href="#home" class="logo">
-    <img src="cb-webgis-logo-400.webp"
-         alt="CB Web & GIS">
-</a>
-
-<button class="menu-toggle"
-        id="menu-toggle"
-        aria-label="Öppna meny"
-        aria-expanded="false">
-    ☰
-</button>
-
-<div class="nav-links" id="nav-links">
-
-                <a href="#home">Hem</a>
-
-                <a href="#demos">Demon</a>
-
-                <a href="#services">Tjänster</a>
-
-                <a href="#contact">Kontakt</a>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-
-    <main>
-
-        <!-- HERO -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content hero-content--three-columns">
-
-        <!-- LEFT SIDE: INTRODUCTION -->
-
-        <div class="hero-main hero-main--left">
-
-            <p class="hero-small">
-                WEBB • GIS • DIGITALA LÖSNINGAR
-            </p>
-
-            <h1>
-                Digitala lösningar
-                <span>som gör skillnad.</span>
-            </h1>
-
-            <p class="hero-text">
-                Moderna webbplatser, interaktiva kartor och
-                digitala lösningar för småföretag och organisationer.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#demos" class="btn primary">
-                    Se våra demon
-                </a>
-
-                <a href="#contact" class="btn secondary">
-                    Kontakta oss
-                </a>
-
-            </div>
-
-        </div>
-
-
-       <!-- MIDDLE: MAIN WEBSITE WITH DEMO SLIDESHOW -->
-
-<div class="hero-website-center">
-
-    <!-- Images displayed only inside the middle column -->
-
-    <div class="middle-slideshow" aria-hidden="true">
-
-        <span class="middle-slide"
-              style="background-image: url('catering-hero.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('hero-workshop.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('gron stada.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('mechanic-hero.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('mobil-bilservice-preview.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('ai-automation-preview.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('adamsbilservice.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('smartadigitalt.png');">
-        </span>
-
-        <span class="middle-slide"
-              style="background-image: url('ourlogo.png');">
-        </span>
-
-    </div>
-
-
-    <!-- Dark layer that keeps the text readable -->
-
-    <div class="middle-slideshow-overlay"></div>
-
-
-    <!-- Clickable website information -->
-
-    <div class="hero-website-content">
-
-        <p>VÅR HUVUDWEBBPLATS</p>
-
-        <a href="https://cbwebgis.se/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="hero-website-link">
-
-            <span>CBWEBGIS</span><strong>.SE</strong>
-
+<!-- HEADER -->
+<header class="site-header">
+    <nav class="navbar container">
+        <a href="#home" class="logo" aria-label="CB Web & GIS – till toppen">
+            <img src="cb-webgis-logo-400.webp" alt="CB Web & GIS" width="400" height="267">
         </a>
 
-        <span class="hero-website-description">
-            Webb • GIS • Digitala lösningar
-        </span>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
 
-    </div>
+        <div class="nav-links" id="nav-links">
+            <a href="#demos">Demon</a>
+            <a href="#how">Så går det till</a>
+            <a href="#services">Tjänster</a>
+            <a href="#contact">Kontakt</a>
+            <a href="https://cbwebgis.se/sv/contact/#contact-form" class="nav-cta" target="_blank" rel="noopener noreferrer">Begär offert</a>
+        </div>
+    </nav>
+</header>
 
-</div>
+<main>
 
-
-        <!-- RIGHT SIDE: DEMO LIST -->
-
-        <aside class="hero-demo-menu">
-
-            <div class="demo-menu-heading">
-
-                <p>UTFORSKA VÅRA LÖSNINGAR</p>
-
-                <h2>Välj en demo</h2>
-
-                <span>11 interaktiva exempel</span>
-
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="eyebrow">Demoportfolio · CB Web &amp; GIS</p>
+                <h1>Se och testa vad vi kan bygga för <span>ditt företag.</span></h1>
+                <p class="lead">
+                    Här hittar du 11 färdiga demon – webbplatser, interaktiva kartor och AI-verktyg.
+                    Allt är klickbart, så du kan prova precis som en riktig kund skulle göra.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn btn-primary">Visa alla demon ↓</a>
+                    <a href="https://cbwebgis.se/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Besök cbwebgis.se ↗</a>
+                </div>
+                <ul class="hero-facts">
+                    <li><strong>11</strong> live-demon</li>
+                    <li><strong>3</strong> områden</li>
+                    <li><strong>100%</strong> mobilanpassat</li>
+                </ul>
             </div>
 
-            <div class="hero-demo-list">
-
-                <a href="superclip/index.html"
-                   class="hero-demo-link">
-                    <span>01</span>
-                    <div>
-                        <strong>Salong Superclip</strong>
-                        <small>Webbdesign · Salong</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="ai-automation/index.html"
-                   class="hero-demo-link">
-                    <span>02</span>
-                    <div>
-                        <strong>AI Automation</strong>
-                        <small>AI · Arbetsflöden</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="express-bilverkstad/index.html"
-                   class="hero-demo-link">
-                    <span>03</span>
-                    <div>
-                        <strong>Express Bilverkstad</strong>
-                        <small>Webbdesign · Bilservice</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="gron-stad/index.html"
-                   class="hero-demo-link">
-                    <span>04</span>
-                    <div>
-                        <strong>Grön Städ</strong>
-                        <small>Webbdesign · Städning</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="trend-frisoren/index.html"
-                   class="hero-demo-link">
-                    <span>05</span>
-                    <div>
-                        <strong>Trend Frisören</strong>
-                        <small>Webbdesign · Frisör</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="business-map/index.html"
-                   class="hero-demo-link">
-                    <span>06</span>
-                    <div>
-                        <strong>Företagskarta</strong>
-                        <small>Web GIS · Karta</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="pizza-delivery/index.html"
-                   class="hero-demo-link">
-                    <span>07</span>
-                    <div>
-                        <strong>Pizza Delivery</strong>
-                        <small>AI · GIS · Leveranser</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="mobile-mechanic/index.html"
-                   class="hero-demo-link">
-                    <span>08</span>
-                    <div>
-                        <strong>Mobil Bilservice</strong>
-                        <small>AI · GIS · Rutter</small>
-                    </div>
-                    <i>→</i>
-                </a>
-
-                <a href="cafe-catering/index.html"
-                   class="hero-demo-link hero-demo-link--new">
-                    <span>09</span>
-                    <div>
-                        <strong>Smart Catering</strong>
-                        <small>AI · Orderplanering</small>
-                    </div>
-                    <i>→</i>
-                </a>
-               <a href="smart-projektplanering/index.html"
-   class="hero-demo-link hero-demo-link--project">
-
-    <span class="hero-demo-number">10</span>
-
-    <span class="hero-demo-text">
-        <strong>Smart Projektplanering</strong>
-        <small>AI · GIS · Projekt</small>
-    </span>
-
-    <span class="hero-demo-arrow">→</span>
-
-</a>
-
-<!-- GEORISK AI -->
-<a href="georisk-ai/index.html"
-   class="hero-demo-link hero-demo-link--new">
-
-    <span>11</span>
-
-    <div>
-        <strong>GeoRisk AI</strong>
-        <small>GIS · Terränganalys · Planeringsstöd</small>
-    </div>
-
-    <i>→</i>
-
-</a>
-
+            <div class="hero-mosaic" aria-hidden="true">
+                <img src="superclip-preview.jpg" alt="" class="m1">
+                <img src="business-map-preview.jpg" alt="" class="m2">
+                <img src="ai-automation-preview.jpg" alt="" class="m3">
+                <img src="georisk-ai-preview.jpg" alt="" class="m4">
             </div>
+        </div>
+    </section>
 
-        </aside>
+    <!-- CATEGORY SHORTCUTS -->
+    <section class="categories container" aria-label="Välj område">
+        <h2 class="visually-hidden">Vad är du intresserad av?</h2>
+        <button class="cat-tile cat-web" data-jump="web">
+            <span class="cat-icon">🌐</span>
+            <span class="cat-body">
+                <strong>Webbplatser</strong>
+                <small>Moderna hemsidor för lokala företag – frisörer, verkstäder, städfirmor.</small>
+            </span>
+            <span class="cat-count">5 demon →</span>
+        </button>
+        <button class="cat-tile cat-gis" data-jump="gis">
+            <span class="cat-icon">🗺️</span>
+            <span class="cat-body">
+                <strong>Kartor &amp; GIS</strong>
+                <small>Interaktiva kartor, leveranszoner, rutter och terränganalys.</small>
+            </span>
+            <span class="cat-count">5 demon →</span>
+        </button>
+        <button class="cat-tile cat-ai" data-jump="ai">
+            <span class="cat-icon">⚡</span>
+            <span class="cat-body">
+                <strong>AI &amp; automation</strong>
+                <small>Smarta verktyg som sparar tid i bokning, planering och kundservice.</small>
+            </span>
+            <span class="cat-count">5 demon →</span>
+        </button>
+    </section>
 
-    </div>
-
-</section>
-
-        <!-- DEMOS -->
-
-        <section class="demos" id="demos">
-
+    <!-- DEMOS -->
+    <section class="demos" id="demos">
+        <div class="container">
             <div class="section-heading">
+                <p class="eyebrow">Alla demon</p>
+                <h2>Välj en demo och testa direkt</h2>
+                <p>Filtrera efter vad du är intresserad av. Varje demo öppnas i webbläsaren – ingen inloggning krävs.</p>
+            </div>
 
-                <p>DEMO PORTFOLIO</p>
+            <div class="filters" role="group" aria-label="Filtrera demon">
+                <button class="filter is-active" data-filter="all" aria-pressed="true">Alla <span>11</span></button>
+                <button class="filter" data-filter="web" aria-pressed="false">Webbplatser <span>5</span></button>
+                <button class="filter" data-filter="gis" aria-pressed="false">Kartor &amp; GIS <span>5</span></button>
+                <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; automation <span>5</span></button>
+            </div>
 
-                <h2>
-                    Se vad vi kan skapa.
-                </h2>
+            <div class="demo-grid" id="demo-grid">
 
-                <span>
-                    Exempel på webb- och GIS-lösningar
-                    skapade av CB Web & GIS.
-                </span>
+                <!-- 01 -->
+                <article class="demo-card" data-cat="web">
+                    <a href="superclip/index.html" class="demo-media">
+                        <img src="superclip-preview.jpg" alt="Förhandsvisning av Salong Superclip" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-web">Webbplats</span></div>
+                        <h3>Salong Superclip</h3>
+                        <p class="for">Passar: barbershops &amp; frisörer</p>
+                        <p>Webbplats för en barbershop i Skäggetorp med tjänster, priser och tydliga kontaktvägar.</p>
+                        <a href="superclip/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 02 -->
+                <article class="demo-card" data-cat="ai">
+                    <a href="ai-automation/index.html" class="demo-media">
+                        <img src="ai-automation-preview.jpg" alt="Förhandsvisning av AI Automation" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span></div>
+                        <h3>AI Automation</h3>
+                        <p class="for">Passar: alla företag med många kundfrågor</p>
+                        <p>AI som läser kundförfrågningar, föreslår svar och automatiserar återkommande arbetsflöden.</p>
+                        <a href="ai-automation/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 03 -->
+                <article class="demo-card" data-cat="web">
+                    <a href="express-bilverkstad/index.html" class="demo-media">
+                        <img src="express-bilverkstad-preview.jpg" alt="Förhandsvisning av Express Bilverkstad" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-web">Webbplats</span></div>
+                        <h3>Express Bilverkstad</h3>
+                        <p class="for">Passar: bilverkstäder &amp; service</p>
+                        <p>Webbplats för en lokal verkstad med tjänster, förtroendeskapande innehåll och bokning.</p>
+                        <a href="express-bilverkstad/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 04 -->
+                <article class="demo-card" data-cat="web">
+                    <a href="gron-stad/index.html" class="demo-media">
+                        <img src="gron-stad-preview.jpg" alt="Förhandsvisning av Grön Städ" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-web">Webbplats</span></div>
+                        <h3>Grön Städ</h3>
+                        <p class="for">Passar: städfirmor &amp; hemtjänster</p>
+                        <p>Webbplats för en städfirma med fokus på tjänster, tydlig information och offertförfrågningar.</p>
+                        <a href="gron-stad/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 05 -->
+                <article class="demo-card" data-cat="web">
+                    <a href="trend-frisoren/index.html" class="demo-media">
+                        <img src="trend-frisoren-preview.jpg" alt="Förhandsvisning av Trend Frisören" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-web">Webbplats</span></div>
+                        <h3>Trend Frisören</h3>
+                        <p class="for">Passar: frisörsalonger &amp; skönhet</p>
+                        <p>Stilren webbplats för en modern frisörsalong med behandlingar, priser och bokning.</p>
+                        <a href="trend-frisoren/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 06 -->
+                <article class="demo-card" data-cat="gis">
+                    <a href="business-map/index.html" class="demo-media">
+                        <img src="business-map-preview.jpg" alt="Förhandsvisning av Interaktiv företagskarta" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-gis">Karta</span></div>
+                        <h3>Interaktiv företagskarta</h3>
+                        <p class="for">Passar: kommuner, föreningar &amp; företagsnätverk</p>
+                        <p>Karta med företag, kategorifilter, sökfunktion och analys av vad som finns i närheten.</p>
+                        <a href="business-map/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 07 -->
+                <article class="demo-card" data-cat="ai gis">
+                    <a href="pizza-delivery/index.html" class="demo-media">
+                        <img src="pizza-delivery-preview.jpg" alt="Förhandsvisning av Smart leveransanalys för pizzerior" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span><span class="tag tag-gis">Karta</span></div>
+                        <h3>Smart leveransanalys</h3>
+                        <p class="for">Passar: pizzerior &amp; restauranger med utkörning</p>
+                        <p>Leveranszoner, efterfrågekarta och smart gruppering av ordrar för snabbare leveranser.</p>
+                        <a href="pizza-delivery/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 08 -->
+                <article class="demo-card" data-cat="ai gis">
+                    <a href="mobile-mechanic/index.html" class="demo-media">
+                        <img src="mobil-bilservice-preview.jpg" alt="Förhandsvisning av Mobil Bilservice" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span><span class="tag tag-gis">Karta</span></div>
+                        <h3>Mobil Bilservice</h3>
+                        <p class="for">Passar: företag med personal på fältet</p>
+                        <p>Kundbokning, automatisk fördelning av uppdrag och optimerade körvägar för mobila mekaniker.</p>
+                        <a href="mobile-mechanic/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 09 -->
+                <article class="demo-card" data-cat="ai">
+                    <a href="cafe-catering/index.html" class="demo-media">
+                        <img src="cafe-catering/catering-hero-2.png" alt="Förhandsvisning av Smart Catering" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span></div>
+                        <h3>Smart Catering</h3>
+                        <p class="for">Passar: caféer, catering &amp; storkök</p>
+                        <p>Bokning, köksplanering och orderhantering samlat – med dagens leveranser i en överblick.</p>
+                        <a href="cafe-catering/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 10 -->
+                <article class="demo-card" data-cat="ai gis">
+                    <a href="smart-projektplanering/index.html" class="demo-media">
+                        <img src="smart-projektplanering-preview.jpg" alt="Förhandsvisning av Smart Projektplanering" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span><span class="tag tag-gis">Karta</span></div>
+                        <h3>Smart Projektplanering</h3>
+                        <p class="for">Passar: bygg, entreprenad &amp; service</p>
+                        <p>Fördelar team, maskiner och projekt smart – med verkliga vägsträckor för effektivare planering.</p>
+                        <a href="smart-projektplanering/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- 11 -->
+                <article class="demo-card" data-cat="gis">
+                    <a href="georisk-ai/index.html" class="demo-media">
+                        <img src="georisk-ai-preview.jpg" alt="Förhandsvisning av GeoRisk AI" loading="lazy">
+                        <span class="badge-new">Nyhet</span>
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-gis">Karta</span><span class="tag tag-ai">Analys</span></div>
+                        <h3>GeoRisk AI</h3>
+                        <p class="for">Passar: kommuner &amp; samhällsplanering</p>
+                        <p>Terränganalys med höjddata från Lantmäteriet, lutning och illustrativa vattennivåscenarier.</p>
+                        <a href="georisk-ai/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
 
             </div>
 
-
-            <div class="demo-grid">
-
-                <!-- SUPERCLIP -->
-
-                <article class="demo-card demo-card--superclip">
-
-                    <div class="demo-image">
-
-    <img src="superclip-preview.jpg"
-         alt="Salong Superclip webbplatsdemo">
-
-</div>
-
-<div class="demo-number">
-    01
-</div>
-
-                    <div class="demo-content">
-<p class="demo-category web">
-    WEBBDESIGN • SALONG
-</p>
-
-                        <h3>
-                            Salong Superclip
-                        </h3>
-
-                        <p>
-                            Modernt webbplatskoncept för en
-                            barbershop i Skäggetorp, Linköping.
-                        </p>
-
-                        <a href="superclip/index.html"
-                           class="demo-btn">
-                            Se live demo →
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-          
-
-                <!-- AI AUTOMATION -->
-
-<article class="demo-card demo-card--ai">
-
-    <div class="demo-image">
-
-        <img
-            src="ai-automation-preview.jpg"
-            alt="AI Automation interaktiv webb-demo"
-        >
-
-    </div>
-
-    <div class="demo-number">
-        02
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category ai">
-            AI • AUTOMATION
-        </p>
-
-        <h3>
-            AI Automation
-        </h3>
-
-        <p>
-            Interaktiv AI-demo som visar hur företag
-            kan analysera kundförfrågningar, skapa svar
-            och automatisera arbetsflöden.
-        </p>
-
-        <a
-            href="ai-automation/index.html"
-            class="demo-btn"
-        >
-            Testa AI-demon →
-        </a>
-
-    </div>
-
-</article>
-                
-
-
-                <!-- EXPRESS BILVERKSTAD -->
-
-                <article class="demo-card demo-card--express">
-                    <div class="demo-image">
-    <img src="express-bilverkstad-preview.jpg"
-         alt="Express Bilverkstad webbplatsdemo">
-</div>
-
-                    <div class="demo-number">
-                        03
-                    </div>
-
-                    <div class="demo-content">
-
-                       <p class="demo-category web">
-    WEBBDESIGN • BILVERKSTAD
-</p>
-                        <h3>
-                            Express Bilverkstad
-                        </h3>
-
-                        <p>
-                            Modernt webbplatskoncept för
-                            bilservice och lokal verkstadsverksamhet.
-                        </p>
-
-                        <a href="express-bilverkstad/index.html"
-                           class="demo-btn">
-                            Se live demo →
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- GRÖN STAD -->
-
-               <article class="demo-card demo-card--gron">
-                    <div class="demo-image">
-    <img src="gron-stad-preview.jpg"
-         alt="Grön Stad GIS-demo">
-</div>
-
-                    <div class="demo-number">
-                        04
-                    </div>
-
-                    <div class="demo-content">
-
-                      <p class="demo-category web">
-    WEBBDESIGN • STÄDFIRMA
-</p>
-
-                        <h3>
-                            Grön Stad
-                        </h3>
-
-                       <p>
-    Modernt webbplatskoncept för en lokal
-    städfirma med fokus på tjänster,
-    tydlig information och offertförfrågningar.
-</p>
-
-                        <a href="gron-stad/index.html"
-                           class="demo-btn">
-                            Se live demo →
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- TREND FRISÖREN -->
-
-                <article class="demo-card demo-card--trend">
-                    <div class="demo-image">
-    <img src="trend-frisoren-preview.jpg"
-         alt="Trend Frisören webbplatsdemo">
-</div>
-
-                    <div class="demo-number">
-                        05
-                    </div>
-
-                    <div class="demo-content">
-
-                       <p class="demo-category web">
-    WEBBDESIGN • FRISÖR
-</p>
-
-                        <h3>
-                            Trend Frisören
-                        </h3>
-
-                        <p>
-                            Webbdesignkoncept för en modern
-                            frisörverksamhet.
-                        </p>
-
-                        <a href="trend-frisoren/index.html"
-                           class="demo-btn">
-                            Se live demo →
-                        </a>
-
-                    </div>
-
-                </article>
-                                <!-- BUSINESS MAP WEB GIS -->
-
-              <article class="demo-card demo-card--gis">
-
-                    <div class="demo-image">
-
-                        <img
-                            src="business-map-preview.jpg"
-                            alt="Interaktiv företagskarta Web GIS-demo"
-                        >
-
-                    </div>
-
-                    <div class="demo-number">
-                        06
-                    </div>
-
-                    <div class="demo-content">
-
-                        <p class="demo-category gis">
-                            WEB GIS • INTERAKTIV KARTA
-                        </p>
-
-                        <h3>
-                            Interaktiv företagskarta
-                        </h3>
-
-                        <p>
-                            Web GIS-demo med företagsinformation,
-                            kategorifilter, kartlager, sökfunktion
-                            och geografisk närhetsanalys.
-                        </p>
-
-                        <a
-                            href="business-map/index.html"
-                            class="demo-btn"
-                        >
-                            Utforska GIS-demon →
-                        </a>
-
-                    </div>
-
-                </article>
-<!-- PIZZERIA DELIVERY INTELLIGENCE -->
-
-<article class="demo-card demo-card--gis">
-
-    <div class="demo-image">
-        <img
-            src="pizza-delivery-preview.jpg"
-            alt="Smart leveransanalys för pizzerior med AI och GIS"
-        >
-    </div>
-
-    <div class="demo-number">
-        07
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category gis">
-            AI • WEB GIS • LEVERANSANALYS
-        </p>
-
-        <h3>
-            Smart leveransanalys för pizzerior
-        </h3>
-
-        <p>
-            Interaktiv AI- och GIS-demo med leveranszoner,
-            efterfrågevärme, smart ordergruppering och
-            rekommendationer för lokala pizzerior.
-        </p>
-
-        <a
-            href="pizza-delivery/index.html"
-            class="demo-btn"
-        >
-            Utforska leveransdemon →
-        </a>
-
-    </div>
-
-</article>
-      <!-- MOBILE MECHANIC AI + GIS -->
-
-<article class="demo-card demo-card--mobile">
-
-    <div class="demo-image">
-        <img
-            src="mobil-bilservice-preview.jpg"
-            alt="Mobil Bilservice med AI och GIS"
-        >
-    </div>
-
-    <div class="demo-number">
-        08
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category mechanic">
-            AI • WEB GIS • RUTTPLANERING
-        </p>
-
-        <h3>Mobil Bilservice</h3>
-
-        <p>
-            Interaktiv AI- och GIS-demo för kundbokning,
-            automatisk uppdragsfördelning, optimerade körvägar
-            och liveuppföljning av mobila mekaniker.
-        </p>
-
-        <a
-            href="mobile-mechanic/index.html"
-            class="demo-btn"
-        >
-            Utforska servicedemon →
-        </a>
-
-    </div>
-
-</article>
-
-
-<!-- SMART CATERING PLANNING -->
-
-<article class="demo-card demo-card--catering">
-
-    <div class="demo-image">
-        <img
-            src="cafe-catering/catering-hero-2.png"
-            alt="Smart cateringplanering med AI och digital automation"
-        >
-    </div>
-
-    <div class="demo-number">
-        09
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category catering">
-            AI • CATERING • ORDERPLANERING
-        </p>
-
-        <h3>Smart Cateringplanering</h3>
-
-        <p>
-            Interaktiv AI-demo för cateringbokning,
-            köksplanering, orderhantering och
-            samordning av dagens leveranser.
-        </p>
-
-        <a
-            href="cafe-catering/index.html"
-            class="demo-btn"
-        >
-            Utforska cateringdemon →
-        </a>
-
-    </div>
-
-</article>
-<article class="demo-card demo-card--planning">
-
-    <div class="demo-image">
-        <img src="smart-projektplanering-preview.jpg"
-             alt="Smart Projektplanering med AI och GIS">
-
-        <div class="demo-number">10</div>
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category">
-            AI • GIS • PROJEKTPLANERING
-        </p>
-
-        <h3>Smart Projektplanering</h3>
-
-        <p>
-            Interaktiv AI- och GIS-demo för smart fördelning
-            av team, maskiner och projekt. Verkliga vägsträckor
-            används för effektivare planering.
-        </p>
-
-        <a href="smart-projektplanering/index.html"
-           class="demo-link">
-            Utforska planeringsdemon →
-        </a>
-
-    </div>
-
-</article>
-
-<!-- GEORISK AI — GIS RISK ANALYSIS -->
-
-<article class="demo-card demo-card--gis demo-card--georisk">
-
-    <div class="demo-image">
-        <img
-            src="georisk-ai-preview.jpg"
-            alt="GeoRisk AI – interaktiv GIS-analys av terräng och vattennivåscenarier"
-            loading="lazy"
-        >
-    </div>
-
-    <div class="demo-number">
-        11
-    </div>
-
-    <div class="demo-content">
-
-        <p class="demo-category gis">
-            GIS • TERRÄNGANALYS • PLANERINGSSTÖD
-        </p>
-
-        <h3>GeoRisk AI</h3>
-
-        <p>
-            Interaktiv GIS-demo med markhöjdsdata från
-            Lantmäteriet, terränglutning och illustrativa
-            vattennivåscenarier. Visar hur geografiska
-            analyser kan stödja kommunal planering.
-        </p>
-
-        <a href="georisk-ai/index.html"
-           class="demo-btn">
-            Utforska GeoRisk AI →
-        </a>
-
-    </div>
-
-</article>
-
-</div>
-
-</section>     
-        
-<!-- SERVICES -->
-
-<section class="services" id="services">
-
-    <div class="section-heading">
-
-        <p>VÅRA TJÄNSTER</p>
-
-        <h2>
-            Webb, GIS och digitala lösningar.
-        </h2>
-
-        <span>
-            Lösningar anpassade för småföretag,
-            organisationer och lokala verksamheter.
-        </span>
-
-    </div>
-
-    <div class="services-grid">
-
-        <div class="service-card">
-            <span>01</span>
-            <h3>Webbdesign</h3>
-            <p>
-                Moderna, responsiva webbplatser
-                anpassade för mobil och dator.
-            </p>
+            <p class="demo-empty" id="demo-empty" hidden>Inga demon i den här kategorin ännu.</p>
         </div>
+    </section>
 
-        <div class="service-card">
-            <span>02</span>
-            <h3>Web GIS</h3>
-            <p>
-                Interaktiva kartor och geografiska
-                lösningar direkt på webben.
-            </p>
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">Så går det till</p>
+                <h2>Från demo till din egen lösning</h2>
+            </div>
+            <ol class="steps">
+                <li>
+                    <span class="step-num">1</span>
+                    <h3>Testa en demo</h3>
+                    <p>Hitta en demo som liknar din verksamhet och klicka runt fritt.</p>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <h3>Berätta om ditt behov</h3>
+                    <p>Hör av dig så går vi igenom vad du vill uppnå – helt kostnadsfritt.</p>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <h3>Vi bygger den åt dig</h3>
+                    <p>Vi anpassar design, innehåll och funktioner efter ditt företag.</p>
+                </li>
+            </ol>
         </div>
+    </section>
 
-        <div class="service-card">
-    <span>03</span>
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">Våra tjänster</p>
+                <h2>Webb, GIS och digitala lösningar</h2>
+                <p>Anpassat för småföretag, organisationer och lokala verksamheter.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon cat-web">🌐</span>
+                    <h3>Webbdesign</h3>
+                    <p>Moderna, snabba och responsiva webbplatser som fungerar lika bra på mobil som på dator.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon cat-gis">🗺️</span>
+                    <h3>Web GIS</h3>
+                    <p>Interaktiva kartor och geografiska analyser direkt i webbläsaren.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon cat-ai">⚡</span>
+                    <h3>AI-automation</h3>
+                    <p>Praktiska AI-lösningar för kundförfrågningar, planering och återkommande arbetsuppgifter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <h3>AI Automation</h3>
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <div>
+                    <p class="eyebrow">Kontakt</p>
+                    <h2>Vill du ha något liknande för ditt företag?</h2>
+                    <p>Berätta vad du behöver så återkommer vi med ett förslag och en kostnadsfri offert.</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="https://cbwebgis.se/sv/contact/#contact-form" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Begär kostnadsfri offert</a>
+                    <a href="https://cbwebgis.se/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Besök cbwebgis.se ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <p>
-        Praktiska AI-lösningar som hjälper företag
-        att hantera kundförfrågningar, skapa svar
-        och automatisera återkommande arbetsuppgifter.
-    </p>
-</div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 <strong>CB Web &amp; GIS</strong> — Webb · GIS · Digitala lösningar</p>
+        <a href="#home">Till toppen ↑</a>
     </div>
-
-</section>
-        <!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-    <div class="contact-box">
-
-        <div>
-
-            <p class="contact-small">
-                KONTAKT
-            </p>
-
-            <h2>
-                Har du en idé eller behöver ditt företag en modern webbplats?
-            </h2>
-
-            <p class="contact-text">
-                Kontakta CB Web & GIS för webbdesign,
-                interaktiva kartor och digitala lösningar
-                anpassade efter din verksamhet.
-            </p>
-
-        </div>
-
-        <div class="contact-actions">
-
-           <a
-    href="https://cbwebgis.se/sv/contact/#contact-form"
-    class="btn primary"
-    target="_blank"
-    rel="noopener noreferrer"
->
-    Begär en kostnadsfri offert
-</a>
-
-        </div>
-
-    </div>
-
-</section>
-    </main>
-    <footer class="site-footer">
-
-    <p>
-        © 2026 <strong>CB Web & GIS</strong>
-        — Webb • GIS • Digitala lösningar
-    </p>
-
 </footer>
-    <script>
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+<script>
+(function () {
+    // Mobile menu
+    var toggle = document.getElementById("menu-toggle");
+    var nav = document.getElementById("nav-links");
+    function setMenu(open) {
+        nav.classList.toggle("active", open);
+        toggle.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", open);
+        toggle.setAttribute("aria-label", open ? "Stäng meny" : "Öppna meny");
+    }
+    toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("active")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function () {
-
-        navLinks.classList.toggle("active");
-
-        const isOpen = navLinks.classList.contains("active");
-
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", function () {
-
-            navLinks.classList.remove("active");
-
-            menuToggle.textContent = "☰";
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
+    // Demo filter
+    var buttons = document.querySelectorAll(".filter");
+    var cards = document.querySelectorAll(".demo-card");
+    var empty = document.getElementById("demo-empty");
+    function applyFilter(f) {
+        var shown = 0;
+        buttons.forEach(function (b) {
+            var on = b.dataset.filter === f;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on);
         });
+        cards.forEach(function (c) {
+            var match = f === "all" || c.dataset.cat.split(" ").indexOf(f) !== -1;
+            c.hidden = !match;
+            if (match) shown++;
+        });
+        empty.hidden = shown > 0;
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.dataset.filter); }); });
 
+    // Category tiles: filter + scroll
+    document.querySelectorAll("[data-jump]").forEach(function (t) {
+        t.addEventListener("click", function () {
+            applyFilter(t.dataset.jump);
+            document.getElementById("demos").scrollIntoView({ behavior: "smooth" });
+        });
     });
-
-}
-
+})();
 </script>
-
 </body>
-
 </html>
