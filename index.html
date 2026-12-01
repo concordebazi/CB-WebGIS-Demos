@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CB Web & GIS | Demoportfolio</title>
-    <meta name="description" content="Testa 11 interaktiva demon från CB Web & GIS – webbplatser, interaktiva kartor (Web GIS) och AI-automation för småföretag och organisationer.">
+    <meta name="description" content="Testa 14 interaktiva demon och 3 live-produkter från CB Web & GIS – webbplatser, interaktiva kartor (Web GIS) och AI-automation för småföretag och organisationer.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
                 <p class="eyebrow">Demoportfolio · CB Web &amp; GIS</p>
                 <h1>Se och testa vad vi kan bygga för <span>ditt företag.</span></h1>
                 <p class="lead">
-                    Här hittar du 11 färdiga demon – webbplatser, interaktiva kartor och AI-verktyg.
+                    Här hittar du våra live-produkter och färdiga demon – webbplatser, interaktiva kartor och AI-verktyg.
                     Allt är klickbart, så du kan prova precis som en riktig kund skulle göra.
                 </p>
                 <div class="hero-buttons">
@@ -52,9 +52,9 @@
                     <a href="https://cbwebgis.se/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Besök cbwebgis.se ↗</a>
                 </div>
                 <ul class="hero-facts">
-                    <li><strong>11</strong> live-demon</li>
-                    <li><strong>3</strong> områden</li>
-                    <li><strong>100%</strong> mobilanpassat</li>
+                    <li><strong>3</strong> live-produkter</li>
+                    <li><strong>14</strong> klickbara demon</li>
+                                        <li><strong>100%</strong> mobilanpassat</li>
                 </ul>
             </div>
 
@@ -62,7 +62,7 @@
                 <img src="superclip-preview.jpg" alt="" class="m1">
                 <img src="business-map-preview.jpg" alt="" class="m2">
                 <img src="ai-automation-preview.jpg" alt="" class="m3">
-                <img src="georisk-ai-preview.jpg" alt="" class="m4">
+                <img src="platsvy-preview.webp" alt="" class="m4">
             </div>
         </div>
     </section>
@@ -76,7 +76,7 @@
                 <strong>Webbplatser</strong>
                 <small>Moderna hemsidor för lokala företag – frisörer, verkstäder, städfirmor.</small>
             </span>
-            <span class="cat-count">5 demon →</span>
+            <span class="cat-count"><span data-count="web">5</span> demon →</span>
         </button>
         <button class="cat-tile cat-gis" data-jump="gis">
             <span class="cat-icon">🗺️</span>
@@ -84,7 +84,7 @@
                 <strong>Kartor &amp; GIS</strong>
                 <small>Interaktiva kartor, leveranszoner, rutter och terränganalys.</small>
             </span>
-            <span class="cat-count">5 demon →</span>
+            <span class="cat-count"><span data-count="gis">9</span> demon →</span>
         </button>
         <button class="cat-tile cat-ai" data-jump="ai">
             <span class="cat-icon">⚡</span>
@@ -92,7 +92,7 @@
                 <strong>AI &amp; automation</strong>
                 <small>Smarta verktyg som sparar tid i bokning, planering och kundservice.</small>
             </span>
-            <span class="cat-count">5 demon →</span>
+            <span class="cat-count"><span data-count="ai">9</span> demon →</span>
         </button>
     </section>
 
@@ -102,19 +102,61 @@
             <div class="section-heading">
                 <p class="eyebrow">Alla demon</p>
                 <h2>Välj en demo och testa direkt</h2>
-                <p>Filtrera efter vad du är intresserad av. Varje demo öppnas i webbläsaren – ingen inloggning krävs.</p>
+                <p>Filtrera efter vad du är intresserad av. Demon öppnas direkt i webbläsaren och live-produkterna öppnas på sina egna webbplatser – ingen inloggning krävs för att titta.</p>
             </div>
 
             <div class="filters" role="group" aria-label="Filtrera demon">
-                <button class="filter is-active" data-filter="all" aria-pressed="true">Alla <span>11</span></button>
-                <button class="filter" data-filter="web" aria-pressed="false">Webbplatser <span>5</span></button>
-                <button class="filter" data-filter="gis" aria-pressed="false">Kartor &amp; GIS <span>5</span></button>
-                <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; automation <span>5</span></button>
+                <button class="filter is-active" data-filter="all" aria-pressed="true">Alla <span data-count="all">17</span></button>
+                <button class="filter" data-filter="product" aria-pressed="false">Live-produkter <span data-count="product">3</span></button>
+                <button class="filter" data-filter="web" aria-pressed="false">Webbplatser <span data-count="web">5</span></button>
+                <button class="filter" data-filter="gis" aria-pressed="false">Kartor &amp; GIS <span data-count="gis">9</span></button>
+                <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; automation <span data-count="ai">9</span></button>
             </div>
 
             <div class="demo-grid" id="demo-grid">
 
-                <!-- 01 -->
+                <article class="demo-card demo-card--product" data-cat="gis ai product">
+                    <a href="https://skogvy.se/" class="demo-media" target="_blank" rel="noopener noreferrer">
+                        <img src="skogvy-preview.webp" alt="Skärmbild av Skogvy" loading="lazy">
+                        <span class="badge-new badge-live">Live-produkt</span>
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-gis">Karta</span><span class="tag tag-ai">AI</span></div>
+                        <h3>Skogvy</h3>
+                        <p class="for">Passar: skogsägare, skogskonsulter &amp; virkesköpare</p>
+                        <p>Karta och rapport för valfri skogsfastighet i Sverige – skydd, naturvärden, risker, virkesförråd och skogsbruksplan.</p>
+                        <a href="https://skogvy.se/" class="demo-btn" target="_blank" rel="noopener noreferrer">Besök skogvy.se <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="demo-card demo-card--product" data-cat="gis product">
+                    <a href="https://platsvy.se/" class="demo-media" target="_blank" rel="noopener noreferrer">
+                        <img src="platsvy-preview.webp" alt="Skärmbild av Platsvy" loading="lazy">
+                        <span class="badge-new badge-live">Live-produkt</span>
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-gis">Karta</span><span class="tag tag-gis">Hela Sverige</span></div>
+                        <h3>Platsvy</h3>
+                        <p class="for">Passar: industri, fastighetsutvecklare &amp; konsulter</p>
+                        <p>Förstudieverktyg för industrimark. Rita eller sök en plats och få en screening mot natur, förorenad mark, klimatrisker, geologi och planer.</p>
+                        <a href="https://platsvy.se/" class="demo-btn" target="_blank" rel="noopener noreferrer">Besök platsvy.se <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="demo-card demo-card--product" data-cat="ai product">
+                    <a href="https://svarloq.com/" class="demo-media" target="_blank" rel="noopener noreferrer">
+                        <img src="svarloq-preview.webp" alt="Skärmbild av Svarloq" loading="lazy">
+                        <span class="badge-new badge-live">Live-produkt</span>
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI-receptionist</span></div>
+                        <h3>Svarloq</h3>
+                        <p class="for">Passar: hantverkare, verkstäder &amp; salonger</p>
+                        <p>AI-receptionist som svarar i telefon när du inte hinner, bokar in kunden i kalendern och skickar ett SMS till dig.</p>
+                        <a href="https://svarloq.com/" class="demo-btn" target="_blank" rel="noopener noreferrer">Besök svarloq.com <span>↗</span></a>
+                    </div>
+                </article>
+
                 <article class="demo-card" data-cat="web">
                     <a href="superclip/index.html" class="demo-media">
                         <img src="superclip-preview.jpg" alt="Förhandsvisning av Salong Superclip" loading="lazy">
@@ -128,7 +170,6 @@
                     </div>
                 </article>
 
-                <!-- 02 -->
                 <article class="demo-card" data-cat="ai">
                     <a href="ai-automation/index.html" class="demo-media">
                         <img src="ai-automation-preview.jpg" alt="Förhandsvisning av AI Automation" loading="lazy">
@@ -142,7 +183,6 @@
                     </div>
                 </article>
 
-                <!-- 03 -->
                 <article class="demo-card" data-cat="web">
                     <a href="express-bilverkstad/index.html" class="demo-media">
                         <img src="express-bilverkstad-preview.jpg" alt="Förhandsvisning av Express Bilverkstad" loading="lazy">
@@ -156,7 +196,6 @@
                     </div>
                 </article>
 
-                <!-- 04 -->
                 <article class="demo-card" data-cat="web">
                     <a href="gron-stad/index.html" class="demo-media">
                         <img src="gron-stad-preview.jpg" alt="Förhandsvisning av Grön Städ" loading="lazy">
@@ -170,7 +209,6 @@
                     </div>
                 </article>
 
-                <!-- 05 -->
                 <article class="demo-card" data-cat="web">
                     <a href="trend-frisoren/index.html" class="demo-media">
                         <img src="trend-frisoren-preview.jpg" alt="Förhandsvisning av Trend Frisören" loading="lazy">
@@ -184,7 +222,19 @@
                     </div>
                 </article>
 
-                <!-- 06 -->
+                <article class="demo-card" data-cat="web">
+                    <a href="adam-salong/index.html" class="demo-media">
+                        <img src="adam-salong-preview.jpg" alt="Förhandsvisning av Adam Salong" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-web">Webbplats</span></div>
+                        <h3>Adam Salong</h3>
+                        <p class="for">Passar: barbershops &amp; frisörer</p>
+                        <p>Webbplats för en barbershop i Skäggetorps centrum med tjänster, bilder och ring-och-boka-knapp.</p>
+                        <a href="adam-salong/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
                 <article class="demo-card" data-cat="gis">
                     <a href="business-map/index.html" class="demo-media">
                         <img src="business-map-preview.jpg" alt="Förhandsvisning av Interaktiv företagskarta" loading="lazy">
@@ -198,7 +248,6 @@
                     </div>
                 </article>
 
-                <!-- 07 -->
                 <article class="demo-card" data-cat="ai gis">
                     <a href="pizza-delivery/index.html" class="demo-media">
                         <img src="pizza-delivery-preview.jpg" alt="Förhandsvisning av Smart leveransanalys för pizzerior" loading="lazy">
@@ -212,7 +261,32 @@
                     </div>
                 </article>
 
-                <!-- 08 -->
+                <article class="demo-card" data-cat="ai gis">
+                    <a href="pizzeria-ai-gis-demo/index.html" class="demo-media">
+                        <img src="pizzeria-ai-gis-preview.jpg" alt="Förhandsvisning av Leveransanalys med landningssida" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span><span class="tag tag-gis">Karta</span></div>
+                        <h3>Leveransanalys – med landningssida</h3>
+                        <p class="for">Passar: pizzerior &amp; restauranger med utkörning</p>
+                        <p>Samma leveransanalys presenterad som en komplett produktsida: säljande startsida, live-karta och förklaring av hur det fungerar.</p>
+                        <a href="pizzeria-ai-gis-demo/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
+                <article class="demo-card" data-cat="ai gis">
+                    <a href="pizzeria-delivery/index.html" class="demo-media">
+                        <img src="pizzeria-delivery-preview.jpg" alt="Förhandsvisning av Leveransanalys kompakt" loading="lazy">
+                    </a>
+                    <div class="demo-body">
+                        <div class="tags"><span class="tag tag-ai">AI</span><span class="tag tag-gis">Analys</span></div>
+                        <h3>Leveransanalys – kompakt vy</h3>
+                        <p class="for">Passar: pizzerior &amp; restauranger med utkörning</p>
+                        <p>En enkel, mörk instrumentpanel med efterfrågevärme, leveranszoner och AI-förslag på ordergrupper – allt på en skärm.</p>
+                        <a href="pizzeria-delivery/index.html" class="demo-btn">Öppna demo <span>→</span></a>
+                    </div>
+                </article>
+
                 <article class="demo-card" data-cat="ai gis">
                     <a href="mobile-mechanic/index.html" class="demo-media">
                         <img src="mobil-bilservice-preview.jpg" alt="Förhandsvisning av Mobil Bilservice" loading="lazy">
@@ -226,7 +300,6 @@
                     </div>
                 </article>
 
-                <!-- 09 -->
                 <article class="demo-card" data-cat="ai">
                     <a href="cafe-catering/index.html" class="demo-media">
                         <img src="cafe-catering/catering-hero-2.png" alt="Förhandsvisning av Smart Catering" loading="lazy">
@@ -240,7 +313,6 @@
                     </div>
                 </article>
 
-                <!-- 10 -->
                 <article class="demo-card" data-cat="ai gis">
                     <a href="smart-projektplanering/index.html" class="demo-media">
                         <img src="smart-projektplanering-preview.jpg" alt="Förhandsvisning av Smart Projektplanering" loading="lazy">
@@ -254,7 +326,6 @@
                     </div>
                 </article>
 
-                <!-- 11 -->
                 <article class="demo-card" data-cat="gis">
                     <a href="georisk-ai/index.html" class="demo-media">
                         <img src="georisk-ai-preview.jpg" alt="Förhandsvisning av GeoRisk AI" loading="lazy">
@@ -388,6 +459,11 @@
         });
         empty.hidden = shown > 0;
     }
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+        var k = el.dataset.count, n = 0;
+        cards.forEach(function (c) { if (k === "all" || c.dataset.cat.split(" ").indexOf(k) !== -1) n++; });
+        el.textContent = n;
+    });
     buttons.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.dataset.filter); }); });
 
     // Category tiles: filter + scroll

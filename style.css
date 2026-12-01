@@ -560,3 +560,9 @@ p { margin: 0; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Live products ---------- */
+
+.demo-card--product { border-color: rgba(56, 189, 248, 0.35); }
+.badge-live { background: #34d399; color: #04170f; }
+.badge-live::before { content: "● "; }
